@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Echo - Music Player</title>
+
+<style>
+
+body {
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding-bottom: 100px;
+}
+
+
+header {
+    background-color: gray;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    color: purple;
+    margin: 0 0 10px 0;
+}
+
+nav a {
+    color: white;
+    margin: 0 10px;
+}
+
+/* top banner */
+.hero {
+    background-color: indigo;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin: 0 0 10px 0;
+}
+
+.hero p {
+    margin-bottom: 20px;
+}
+
+/* buttons */
+button {
+    background-color: purple;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+/* songs section */
+.container {
+    padding: 20px;
+    text-align: center;
+}
+
+.song {
+    background-color: gray;
+    width: 200px;
+    padding: 10px;
+    margin: 10px;
+    display: inline-block;
+}
+
+.song img {
+    width: 180px;
+    height: 150px;
+}
+
+.song h3 {
+    margin: 10px 0 5px 0;
+}
+
+.song p {
+    margin: 5px 0 10px 0;
+}
+
+/* player at the bottom */
+.player {
+    background-color: gray;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+}
+
+/* footer */
+footer {
+    text-align: center;
+    padding: 20px;
+}
+
+/* for small screens */
+@media (max-width: 600px) {
+    .hero h2 {
+        font-size: 26px;
+    }
+
+    .song {
+        width: 80%;
+    }
+
+    .song img {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- header -->
+<header>
+    <h1>Echo</h1>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#songs">Songs</a>
+        <a href="#upload">Upload</a>
+    </nav>
+</header>
+
+<!-- banner -->
+<div class="hero">
+    <h2>Feel The Music</h2>
+    <p>Listen to your favorite music anytime, anywhere.</p>
+    <a href="#songs"><button>Explore Music</button></a>
+</div>
+
+<!-- songs -->
+<div class="container" id="songs">
+    <h2>Popular Songs</h2>
+
+    <div class="song">
+        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400" alt="Music">
+        <h3>Electronic Vibes</h3>
+        <p>DJ Music</p>
+        <button onclick="playSong('Electronic Vibes')">Play</button>
+    </div>
+
+    <div class="song">
+        <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=400" alt="Singer">
+        <h3>Love Melody</h3>
+        <p>Romantic Music</p>
+        <button onclick="playSong('Love Melody')">Play</button>
+    </div>
+
+    <div class="song">
+        <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400" alt="Studio">
+        <h3>Chill Beats</h3>
+        <p>Relaxing Music</p>
+        <button onclick="playSong('Chill Beats')">Play</button>
+    </div>
+
+    <div class="song">
+        <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=400" alt="Concert">
+        <h3>Party Night</h3>
+        <p>Dance Music</p>
+        <button onclick="playSong('Party Night')">Play</button>
+    </div>
+</div>
+
+<!-- upload -->
+<div class="container" id="upload">
+    <h2>Upload Your Music</h2>
+    <p>Select an audio file from your device to play it.</p>
+    <br>
+    <input type="file" id="musicFile" accept="audio/*">
+</div>
+
+<!-- footer -->
+<footer>
+    <p>© 2026 Echo Music. All Rights Reserved.</p>
+</footer>
+
+<!-- music player -->
+<div class="player">
+    <strong id="songName">No Song Selected</strong>
+    <br><br>
+    <button onclick="restartSong()">Restart</button>
+    <button onclick="togglePlay()" id="playBtn">Play</button>
+    <br><br>
+    <audio id="audio" controls></audio>
+</div>
+
+<script>
+// get the elements from the page
+var audio = document.getElementById("audio");
+var songName = document.getElementById("songName");
+var playBtn = document.getElementById("playBtn");
+var musicFile = document.getElementById("musicFile");
+
+// when a song card Play button is clicked
+function playSong(name) {
+    songName.textContent = name;
+    alert("Please upload an audio file to play music!");
+}
+
+// go back to the start of the song
+function restartSong() {
+    audio.currentTime = 0;
+}
+
+// play or pause the song
+function togglePlay() {
+    if (audio.src == "") {
+        alert("Please upload a music file first!");
+        return;
+    }
+
+    if (audio.paused) {
+        audio.play();
+    } else {
+        audio.pause();
+    }
+}
+
+// when the user picks a file
+musicFile.addEventListener("change", function() {
+    var file = musicFile.files[0];
+
+    if (file) {
+        audio.src = URL.createObjectURL(file);
+        songName.textContent = file.name;
+        audio.play();
+    }
+});
+
+// change the button text when audio plays or pauses
+audio.addEventListener("play", function() {
+    playBtn.textContent = "Pause";
+});
+
+audio.addEventListener("pause", function() {
+    playBtn.textContent = "Play";
+});
+
+audio.addEventListener("ended", function() {
+    playBtn.textContent = "Play";
+});
+</script>
+
+</body>
+</html>
